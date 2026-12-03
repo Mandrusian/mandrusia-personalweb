@@ -63,6 +63,7 @@ h2 { margin: 0; font: 500 1.375rem/1.3 var(--serif); letter-spacing: -.015em; te
 .software-list article { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 1.125rem; padding: 0.875rem 0; }
 .software-list article + article { border-top: 1px solid var(--rule); }
 .software-list article h3 { margin: 0; color: var(--ink); font-size: 0.875rem; font-weight: 500; }
+.software-list article h3 a:hover { color: var(--link); }
 .software-list article p { margin: 0; }
 .software-list .free-software { margin-bottom: 0.25rem; color: var(--ink); }
 .system-list { grid-column: 2; margin: 0; padding-left: 1.125rem; }
