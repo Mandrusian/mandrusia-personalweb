@@ -26,9 +26,9 @@ function walkFiles(dir) {
 }
 
 describe("mandrusia-personalweb smoke checks", () => {
-  it("preserves CNAME with www.mandrusia.tech", () => {
+  it("preserves CNAME with www.mandrusia.com", () => {
     const cname = readRepoFile("CNAME");
-    assert.equal(cname, "www.mandrusia.tech");
+    assert.equal(cname, "www.mandrusia.com");
   });
 
   it("has no .DS_Store files or leftover TODO/FIXME markers", () => {
