@@ -1,16 +1,16 @@
 # mandrusia-personalweb
 
-Personal website for Mandrusia, published via GitHub Pages at [www.mandrusia.com](https://www.mandrusia.com).
+My personal website, published with GitHub Pages at [www.mandrusia.com](https://www.mandrusia.com).
 
 ## Files
 
-- `index.html` — Main personal homepage with semantic landmarks, skip navigation, and scroll-reveal animations.
-- `styles.css` — Dark-mode stylesheet with responsive grid/flex layout, reduced-motion, forced-colors, and print rules.
-- `fedora.html` — Standalone quick guide for installing Fedora Workstation Linux.
-- `CNAME` — Custom domain configuration for GitHub Pages (`www.mandrusia.com`).
-- `tests/smoke.test.mjs` — Zero-dependency Node.js smoke tests for HTML structure, links, CSS sanity, and inline JS syntax.
+- `index.html`: the homepage. It has semantic landmarks, skip navigation and scroll-reveal animations.
+- `styles.css`: the dark-mode stylesheet. Responsive grid/flex layout, plus reduced-motion, forced-colors and print rules.
+- `fedora.html`: a standalone quick guide to installing Fedora Workstation Linux.
+- `CNAME`: the custom domain for GitHub Pages (`www.mandrusia.com`).
+- `tests/smoke.test.mjs`: Node.js smoke tests with zero dependencies. They check HTML structure, links, CSS sanity and inline JS syntax.
 
-## Local Preview
+## Local preview
 
 ```sh
 python3 -m http.server 8000
