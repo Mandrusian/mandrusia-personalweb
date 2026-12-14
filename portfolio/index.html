@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mandrusia portfolio</title>
+<meta name="claude:search" content="A dark, minimalist portfolio of software projects: a Debian-based distro, its Wayland desktop, a floating dock and a swipe keyboard for Linux phones. The top is a field of ASCII characters that ripples around the mouse pointer or a finger, and real screenshots crossfade beside each project as you scroll. Also called a work page, project showcase or case studies.">
+<meta name="theme-color" content="#161412">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:dark;--bg:#161412;--bg2:#1f1c19;--ink:#f3efe7;--mute:#a59c90;--line:#34302b;--co:#5b8cff;--clay:#e07a4f;--d:"Archivo",system-ui,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--spring:cubic-bezier(.2,1.3,.35,1);--out:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--b);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--co);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(40px,7vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+
+/* scroll progress */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--co);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);background:rgb(22 20 18/.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.stuck{border-color:var(--line)}
+nav .home{font:700 18px var(--d);font-stretch:110%;text-decoration:none;margin-right:auto}
+nav a.l{font-size:15px;text-decoration:none;color:var(--mute);padding:10px 2px;background:linear-gradient(var(--ink),var(--ink)) 0 calc(100% - 6px)/0 1px no-repeat;transition:color .2s,background-size .35s var(--out)}
+nav a.l:hover,nav a.l:focus-visible{color:var(--ink);background-size:100% 1px}
+
+/* hero with ASCII field */
+.hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;touch-action:pan-y}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block}
+.copy{position:relative;width:100%;max-width:1240px;margin-inline:auto;pointer-events:none}
+.copy a{pointer-events:auto}
+.kick{font-size:clamp(16px,1.4vw,19px);color:var(--mute);margin:0 0 12px}
+h1{font:800 clamp(60px,13vw,190px)/.86 var(--d);font-stretch:116%;letter-spacing:-.045em;margin:0 0 28px}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
+h1 .w span{display:inline-block;transform:translateY(105%);animation:up 1s var(--out) forwards;animation-delay:calc(var(--i)*120ms + 150ms)}
+@keyframes up{to{transform:none}}
+.lede{font-size:clamp(17px,1.6vw,21px);max-width:38ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:500 15px var(--b);text-decoration:none;border:1px solid var(--line);background:var(--bg);transition:transform .25s var(--spring),background .2s}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn .ar{transition:transform .3s var(--spring)}
+.btn:hover .ar{transform:translate(3px,-3px)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.hint{position:absolute;top:clamp(20px,4vw,40px);right:max(5vw,16px);font-size:14px;color:var(--mute);pointer-events:none;transition:opacity .6s}
+.hint.gone{opacity:0}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--out),transform 1.1s var(--out);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.l{transform:translateX(-48px)}
+.js .rv.l.in{transform:none}
+
+/* featured work */
+h2{font:800 clamp(38px,6vw,76px)/.98 var(--d);font-stretch:114%;letter-spacing:-.03em;margin:0}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(28px,5vw,64px)}
+.head p{color:var(--mute);margin:0;max-width:44ch}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px)}
+.pane{position:sticky;top:84px;height:min(72vh,640px);display:flex;flex-direction:column;justify-content:center}
+.stack{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--bg2);box-shadow:0 40px 80px -40px #000}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:0;transform:scale(1.04);transition:opacity 1s ease,transform 4s var(--out)}
+.stack img.fit{object-fit:contain;background:#efede6}
+.stack img.on{opacity:1;transform:none}
+.dots{display:flex;gap:6px;margin-top:14px;min-height:6px}
+.dots i{height:6px;width:6px;border-radius:3px;background:var(--line);transition:width .5s var(--out),background .3s}
+.dots i.on{width:22px;background:var(--co)}
+.cap{margin-top:10px;font-size:14px;color:var(--mute);min-height:1.5em}
+.list{display:flex;flex-direction:column}
+article{min-height:min(80vh,720px);display:flex;flex-direction:column;justify-content:center;padding-block:40px;border-top:1px solid var(--line)}
+article:first-child{border-top:0}
+article .yr{font-size:14px;color:var(--mute);margin:0 0 10px}
+article h3{font:800 clamp(34px,4.4vw,60px)/1 var(--d);font-stretch:112%;letter-spacing:-.025em;margin:0 0 16px;transition:color .4s}
+article:not(.on) h3{color:var(--mute)}
+article p.d{margin:0 0 20px;max-width:46ch;font-size:17px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0 0 24px;font-size:15px}
+dt{color:var(--mute)}
+dd{margin:0}
+.wip{color:var(--clay)}
+article .stack{display:none;margin-bottom:22px}
+
+/* more */
+.more .item{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:6px 28px;align-items:baseline;padding:26px 0;border-top:1px solid var(--line);text-decoration:none}
+.more .item:last-child{border-bottom:1px solid var(--line)}
+.more h3{font:700 clamp(24px,3vw,36px)/1.05 var(--d);font-stretch:108%;margin:0;transition:transform .5s var(--spring)}
+.more p{margin:0;color:var(--mute);transition:color .3s}
+.more .m{font-size:14px;color:var(--mute);white-space:nowrap}
+.more .item:hover h3,.more .item:focus-visible h3{transform:translateX(12px)}
+.more .item:hover p{color:var(--ink)}
+.more .go{display:inline-block;transition:transform .35s var(--spring)}
+.more .item:hover .go{transform:translate(3px,-3px)}
+
+/* footer */
+footer{border-top:1px solid var(--line)}
+footer .grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+footer h2{max-width:14ch}
+.note{color:var(--mute);font-size:14px;margin:28px auto 0}
+
+/* scroll-linked touches where the browser supports them */
+@supports (animation-timeline: scroll()){
+ .prog{animation:grow linear both;animation-timeline:scroll(root)}
+ @keyframes grow{to{transform:scaleX(1)}}
+ .copy{animation:leave linear both;animation-timeline:view();animation-range:exit 0% exit 80%}
+ @keyframes leave{to{opacity:0;transform:translateY(-60px)}}
+}
+
+@media(max-width:900px){
+ .feat{grid-template-columns:minmax(0,1fr)}
+ .pane{display:none}
+ article{min-height:0;padding-block:36px}
+ article .stack{display:block}
+ article:not(.on) h3{color:var(--ink)}
+ .more .item{grid-template-columns:minmax(0,1fr)}
+ footer .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){nav{gap:14px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .js .rv{opacity:1;transform:none}
+ h1 .w span{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+<nav id="nav">
+ <a class="home" href="#top">Mandrusia</a>
+ <a class="l" href="#work">Work</a>
+ <a class="l" href="#more">More</a>
+ <a class="l" href="#contact">Contact</a>
+</nav>
+
+<main id="top">
+<section class="hero band" id="hero">
+ <canvas id="field" aria-hidden="true"></canvas>
+ <div class="copy">
+  <h1 id="ttl" aria-label="Selected work">Selected work</h1>
+  <p class="lede">Software I make: a distro, its desktop, a dock for Sway and a swipe keyboard for phones. It's all open source.</p>
+  <div class="row">
+   <a class="btn p" href="#work">Projects</a>
+   <a class="btn" href="https://github.com/Mandrusian">GitHub <span class="ar" aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Projects</h2></div>
+  <div class="feat">
+   <div class="pane" aria-hidden="true"><div class="stack" id="pane"></div><div class="dots" id="dots"></div></div>
+   <div class="list" id="feat"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band more" id="more">
+ <div class="wrap">
+  <div class="head"><h2 class="rv">Also working on</h2></div>
+  <div id="others"></div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+ <div class="wrap grid">
+  <h2 class="rv">More about me on my homepage.</h2>
+  <div class="row rv" style="--d:1">
+   <a class="btn p" href="https://mandrusia.com/">mandrusia.com <span class="ar" aria-hidden="true">↗</span></a>
+   <a class="btn" href="https://github.com/Mandrusian">GitHub <span class="ar" aria-hidden="true">↗</span></a>
+  </div>
+ </div>
+</footer>
+
+<script>
+try{
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* title: words rise in */
+const ttl=$('#ttl');ttl.innerHTML=ttl.textContent.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${w}</span></span>`).join(' ');
+
+/* nav border */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>8),{passive:true});
+
+/* data */
+const F=[
+ {id:'taoci',n:'Taoci GNU/Linux',y:'Distro · 2026',d:'A Debian 13 based distribution with its own desktop and its own APT repository, building for ARM64 and x86_64.',
+  f:[['Base','Debian 13'],['Desktop','Glaze'],['Status','<span class="wip">Early beta, 26.11</span>']],
+  u:[['taocilinux.org','https://taocilinux.org/'],['Source','https://github.com/taocilinux/taoci-gnu-linux']],
+  s:[['shots/tc_desktop.webp','Taoci GNU/Linux running the Glaze desktop in QEMU, with a terminal open']]},
+ {id:'glaze',n:'Glaze',y:'Desktop environment · 2026',d:'The native Wayland desktop that Taoci ships, with a bottom taskbar, a Start menu with pinned tiles and a Settings app.',
+  f:[['Built with','Rust, GTK4'],['Runs on','Wayland'],['Status','<span class="wip">In progress</span>']],
+  u:[['Source','https://github.com/taocilinux/GlazeDE']],
+  s:[['shots/tc_applications.webp','Glaze Start menu with an alphabetical app list and pinned terracotta tiles']]},
+ {id:'dock',n:'GlassDock',y:'Dock · 2026',d:'A floating dock for Sway and SwayFX, with a full settings app for themes, launchers, size, animation and monitors.',
+  f:[['Built with','Python, GTK3'],['Runs on','Sway, SwayFX'],['Version','0.1.0, MIT licence']],
+  u:[['Project page','https://mandrusian.github.io/GlassDock/'],['Source','https://github.com/Mandrusian/GlassDock']],
+  s:[['shots/gd_liquidglass.webp','GlassDock floating over a sky wallpaper with its Liquid Glass theme'],['shots/gd_themes.webp','GlassDock Settings showing the theme picker'],['shots/gd_iconname.webp','GlassDock Settings editing a launcher name and icon'],['shots/gd_about.webp','GlassDock About window, version 0.1.0']]},
+ {id:'tuxosk',n:'TuxOSK',y:'On-screen keyboard · 2026',d:'A fast swipe-typing keyboard for Wayland phones on phosh and postmarketOS.',
+  f:[['Built with','C++'],['Runs on','phosh, postmarketOS'],['Status','<span class="wip">In progress</span>']],
+  u:[['Source','https://github.com/Mandrusian/tuxosk']],
+  s:[['shots/tx_banner.webp','TuxOSK banner: a swipe keyboard for Linux phones',1],['shots/tx_swipe.webp','TuxOSK tracing a swipe across the keys'],['shots/tx_letters.webp','TuxOSK letter layout'],['shots/tx_terminal.webp','TuxOSK terminal layout']]}
+];
+const O=[
+ ['Raku','The phone and tablet shell for Taoci. It replaces Glaze Mobile.','Rust · early','https://github.com/taocilinux/raku'],
+ ['TilesDE','A Windows-Phone-style phone shell for Linux.','Qt6, QML · early WIP','https://github.com/taocilinux/TilesDE'],
+ ['ZuiWM','A light, modern window manager for X11.','Rust','https://github.com/Mandrusian/ZuiWM'],
+ ['FlagWave','3D ASCII flags waving in your terminal, with 195 offline flags and a searchable TUI.','Python','https://github.com/Mandrusian/FlagWave'],
+ ['XNC','A lightweight native browser for macOS, Linux and Windows.','C++','https://github.com/Mandrusian/XNC']
+];
+const imgs=(s,lazy)=>s.map((x,i)=>`<img src="${x[0]}" alt="${esc(x[1])}" class="${x[2]?'fit':''}${i?'':' on'}" ${lazy?'loading="lazy"':''} decoding="async">`).join('');
+$('#feat').innerHTML=F.map(p=>`<article data-id="${p.id}">
+ <div class="stack rv" data-stack>${imgs(p.s,true)}</div>
+ <p class="yr rv">${p.y}</p><h3 class="rv" style="--d:1">${p.n}</h3><p class="d rv" style="--d:2">${p.d}</p>
+ <dl class="rv" style="--d:3">${p.f.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+ <div class="row rv" style="--d:4">${p.u.map((l,i)=>`<a class="btn${i?'':' p'}" href="${l[1]}">${l[0]} <span class="ar" aria-hidden="true">↗</span></a>`).join('')}</div>
+</article>`).join('');
+$('#others').innerHTML=O.map((o,i)=>`<a class="item rv l" style="--d:${i}" href="${o[3]}"><h3>${o[0]}</h3><p>${o[1]}</p><span class="m">${o[2]} <span class="go" aria-hidden="true">↗</span></span></a>`).join('');
+
+/* reveal on scroll */
+const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach(el=>ioR.observe(el));
+
+/* sticky pane: crossfade to the project in view, then through its screenshots */
+const pane=$('#pane'),dots=$('#dots');
+pane.innerHTML=F.map(p=>p.s.map((x,i)=>`<img src="${x[0]}" alt="" data-p="${p.id}" data-i="${i}" class="${x[2]?'fit':''}" decoding="async">`).join('')).join('');
+let cur='',idx=0,timer=0;
+function paint(){const p=F.find(q=>q.id===cur);
+ pane.querySelectorAll('img').forEach(im=>im.classList.toggle('on',im.dataset.p===cur&&+im.dataset.i===idx));
+ dots.innerHTML=p.s.length>1?p.s.map((_,i)=>`<i class="${i===idx?'on':''}"></i>`).join(''):''}
+function pick(id){if(id===cur)return;cur=id;idx=0;paint();
+ document.querySelectorAll('#feat article').forEach(a=>a.classList.toggle('on',a.dataset.id===id));
+ clearInterval(timer);const n=F.find(q=>q.id===id).s.length;
+ if(n>1&&!R)timer=setInterval(()=>{idx=(idx+1)%n;paint()},3200)}
+pick('taoci');
+const ioA=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)pick(e.target.dataset.id)}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('#feat article').forEach(a=>ioA.observe(a));
+
+/* narrow screens: each project's own stack cycles while it is on screen */
+const loops=new Map();
+const ioS=new IntersectionObserver(es=>es.forEach(e=>{const st=e.target,im=[...st.querySelectorAll('img')];
+ if(e.isIntersecting&&im.length>1&&!R&&!loops.has(st)){let k=0;loops.set(st,setInterval(()=>{im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},3200))}
+ if(!e.isIntersecting&&loops.has(st)){clearInterval(loops.get(st));loops.delete(st)}}));
+document.querySelectorAll('[data-stack]').forEach(s=>ioS.observe(s));
+
+/* ASCII field that follows the pointer or finger */
+const hero=$('#hero'),cv=$('#field'),cx=cv.getContext('2d'),copy=hero.querySelector('.copy');
+const RAMP=' .,:;-=+*x#%@';
+let cw=10,chh=18,cols=0,rws=0,inkC='#a59c90',hotC='#5b8cff',dimC='#3a3631',block=null,heroOn=true;
+const ptr={x:0,y:0,sx:0,sy:0,on:false,last:0};
+const trail=[],rings=[];
+function fit(){const r=hero.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
+ cw=r.width<600?9:11;chh=Math.round(cw*1.7);
+ cv.width=r.width*dpr;cv.height=r.height*dpr;cols=Math.ceil(r.width/cw);rws=Math.ceil(r.height/chh);
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.font=`500 ${Math.round(cw*1.35)}px "JetBrains Mono",ui-monospace,monospace`;cx.textBaseline='top';
+ const br=copy.getBoundingClientRect();block={x0:br.left-r.left-24,y0:br.top-r.top-24,x1:br.right-r.left+24,y1:br.bottom-r.top+24};
+ if(R)draw(0)}
+const roF=new ResizeObserver(fit);roF.observe(hero);
+function at(e){const r=hero.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+function move(e){const[x,y]=at(e);ptr.x=x;ptr.y=y;if(!ptr.on){ptr.sx=x;ptr.sy=y}ptr.on=true;ptr.last=performance.now();trail.push([x,y,ptr.last]);if(trail.length>40)trail.shift()}
+hero.addEventListener('pointermove',move);
+hero.addEventListener('pointerdown',e=>{move(e);const[x,y]=at(e);rings.push([x,y,performance.now()])});
+hero.addEventListener('pointerleave',()=>{ptr.on=false});
+function draw(now){
+ const t=now/1000;
+ if(ptr.on){ptr.sx+=(ptr.x-ptr.sx)*.18;ptr.sy+=(ptr.y-ptr.sy)*.18}
+ while(trail.length&&now-trail[0][2]>900)trail.shift();
+ while(rings.length&&now-rings[0][2]>1600)rings.shift();
+ const W=cols*cw,H=rws*chh;cx.clearRect(0,0,W,H);
+ const idle=!ptr.on||now-ptr.last>4000;
+ const ix=W*(.62+.28*Math.sin(t*.23)),iy=H*(.42+.3*Math.sin(t*.31+1.3));
+ const px=idle?ix:ptr.sx,py=idle?iy:ptr.sy,rad=Math.min(W,H)*(idle?.32:.26);
+ for(let j=0;j<rws;j++){const y=j*chh+chh/2;
+  for(let i=0;i<cols;i++){const x=i*cw+cw/2;
+   let v=(.5+.5*Math.sin(i*.21+t*.6+Math.sin(j*.17-t*.4)*2.2)*Math.cos(j*.13-t*.35))*.22;
+   const dx=x-px,dy=(y-py)*1.1,d=Math.sqrt(dx*dx+dy*dy);
+   if(d<rad){const f=1-d/rad;v+=f*f*(.75+.25*Math.sin(d*.09-t*6))}
+   for(let k=trail.length-1;k>=0;k-=3){const p=trail[k],a=1-(now-p[2])/900,ex=x-p[0],ey=y-p[1],q=ex*ex+ey*ey;if(q<2600)v+=a*.45*(1-q/2600)}
+   for(const r of rings){const age=(now-r[2])/1600,rr=age*Math.max(W,H)*.6,dd=Math.abs(Math.hypot(x-r[0],y-r[1])-rr);if(dd<22)v+=(1-age)*(1-dd/22)*.9}
+   if(block&&x>block.x0&&x<block.x1&&y>block.y0&&y<block.y1)v*=.28;
+   if(v<.08)continue;
+   cx.fillStyle=v>.62?hotC:v>.2?inkC:dimC;
+   cx.fillText(RAMP[Math.min(RAMP.length-1,Math.floor(v*RAMP.length))],i*cw,j*chh)}}}
+fit();
+const ioH=new IntersectionObserver(es=>es.forEach(e=>{heroOn=e.isIntersecting}));ioH.observe(hero);
+let lastF=0;
+function loop(now){if(heroOn&&now-lastF>30){lastF=now;draw(now)}requestAnimationFrame(loop)}
+if(!R)requestAnimationFrame(loop);
+document.fonts&&document.fonts.ready.then(fit);
+}catch(err){document.documentElement.classList.remove('js');console.error(err)}
+</script>
+</body>
+</html>
